@@ -1,63 +1,42 @@
-import Link from 'next/link';
-import { Card } from 'components/card';
-import { ContextAlert } from 'components/context-alert';
-import { Markdown } from 'components/markdown';
-import { RandomQuote } from 'components/random-quote';
-import { getNetlifyContext } from 'utils';
-
-const contextExplainer = `
-The card below is rendered on the server based on the value of \`process.env.CONTEXT\` 
-([docs](https://docs.netlify.com/configure-builds/environment-variables/#build-metadata)):
-`;
-
-const preDynamicContentExplainer = `
-The card content below is fetched by the client-side from \`/quotes/random\` (see file \`app/quotes/random/route.js\`) with a different quote shown on each page load:
-`;
-
-const ctx = getNetlifyContext();
+import { Header } from 'components/site/header';
+import { Hero } from 'components/site/hero';
+import { Brands } from 'components/site/brands';
+import { Services } from 'components/site/services';
+import { Features } from 'components/site/features';
+import { Process } from 'components/site/process';
+import { Stats } from 'components/site/stats';
+import { Pricing } from 'components/site/pricing';
+import { Testimonials } from 'components/site/testimonials';
+import { Contact } from 'components/site/contact';
+import { Footer } from 'components/site/footer';
+import { Icon } from 'components/site/icons';
+import { business } from 'data/business';
 
 export default function Page() {
     return (
-        <div className="flex flex-col gap-12 sm:gap-16">
-            <section>
-                <ContextAlert className="mb-6" />
-                <h1 className="mb-4">Netlify Platform Starter – Next.js</h1>
-                <p className="mb-6 text-lg">
-                    Deploy the latest version of Next.js — including Turbopack, React Compiler, and the new caching APIs
-                    — on Netlify in seconds. No configuration or custom adapter required.
-                </p>
-                <Link href="https://docs.netlify.com/frameworks/next-js/overview/" className="btn btn-lg sm:min-w-64">
-                    Read the Docs
-                </Link>
-            </section>
-            {!!ctx && (
-                <section className="flex flex-col gap-4">
-                    <Markdown content={contextExplainer} />
-                    <RuntimeContextCard />
-                </section>
-            )}
-            <section className="flex flex-col gap-4">
-                <Markdown content={preDynamicContentExplainer} />
-                <RandomQuote />
-            </section>
-        </div>
-    );
-}
+        <>
+            <Header />
+            <main>
+                <Hero />
+                <Brands />
+                <Services />
+                <Features />
+                <Process />
+                <Stats />
+                <Pricing />
+                <Testimonials />
+                <Contact />
+            </main>
+            <Footer />
 
-function RuntimeContextCard() {
-    const title = `Netlify Context: running in ${ctx} mode.`;
-    if (ctx === 'dev') {
-        return (
-            <Card title={title}>
-                <p>Next.js will rebuild any page you navigate to, including static pages.</p>
-            </Card>
-        );
-    } else {
-        const now = new Date().toISOString();
-        return (
-            <Card title={title}>
-                <p>This page was statically-generated at build time ({now}).</p>
-            </Card>
-        );
-    }
+            {/* Przycisk „zadzwoń" widoczny na telefonach */}
+            <a
+                href={business.phoneHref}
+                aria-label={`Zadzwoń ${business.phone}`}
+                className="fixed z-40 grid text-white rounded-full shadow-xl bottom-5 right-5 w-14 h-14 place-items-center bg-accent shadow-accent/40 lg:hidden"
+            >
+                <Icon name="phone" className="w-6 h-6" strokeWidth={2} />
+            </a>
+        </>
+    );
 }

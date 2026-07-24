@@ -1,29 +1,41 @@
 import '../styles/globals.css';
-import { Footer } from '../components/footer';
-import { Header } from '../components/header';
+import { business } from '../data/business';
+
+const description =
+    'Nowoczesny warsztat samochodowy w Warszawie. Diagnostyka komputerowa, naprawy, przeglądy i serwis klimatyzacji z gwarancją. Umów wizytę online.';
 
 export const metadata = {
+    metadataBase: new URL('https://autoprecyzja.pl'),
     title: {
-        template: '%s | Netlify',
-        default: 'Netlify Starter'
+        template: `%s | ${business.name}`,
+        default: `${business.name} — Mechanika samochodowa w Warszawie`
+    },
+    description,
+    keywords: [
+        'mechanik',
+        'warsztat samochodowy',
+        'autoserwis',
+        'diagnostyka komputerowa',
+        'wymiana oleju',
+        'geometria kół',
+        'serwis klimatyzacji',
+        'Warszawa'
+    ],
+    openGraph: {
+        title: `${business.name} — Mechanika samochodowa`,
+        description,
+        type: 'website',
+        locale: 'pl_PL'
     }
 };
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en">
+        <html lang="pl" className="scroll-smooth">
             <head>
                 <link rel="icon" href="/favicon.svg" sizes="any" />
             </head>
-            <body className="antialiased text-white bg-blue-900">
-                <div className="flex flex-col min-h-screen px-6 bg-noise sm:px-12">
-                    <div className="flex flex-col w-full max-w-5xl mx-auto grow">
-                        <Header />
-                        <main className="grow">{children}</main>
-                        <Footer />
-                    </div>
-                </div>
-            </body>
+            <body className="antialiased bg-white text-slate-600">{children}</body>
         </html>
     );
 }
